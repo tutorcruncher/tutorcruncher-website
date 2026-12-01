@@ -4,7 +4,7 @@ Each arrival is classified and any NON-DIRECT arrival overwrites the stored sour
 - utm_source present: came from an ad; tc_source = utm_source, tc_campaign = utm_campaign,
   tc_medium = utm_medium.
 - No utm_source but a Google Ads click ID (gclid/gbraid/wbraid, e.g. Performance Max): also an ad;
-  tc_source = google, tc_medium = cpc.
+  tc_source = google, tc_medium = cpc. Likewise a Microsoft Ads msclkid: tc_source = bing, tc_medium = cpc.
 - External referrer (own tutorcruncher.com domains excluded): tc_source = referrer domain,
   tc_campaign = tc-[page-type]-[page-title-slugified] from the landing page, no tc_medium.
 - Direct arrival (no params, no external referrer): NEVER overwrites — we keep the last known
@@ -108,6 +108,29 @@ const storeGclid = (value: string): {gclid: string, expiryDate: string} => {
     return record;
 };
 
+// Microsoft Click ID (MSCLKID), added by Microsoft Ads auto-tagging. Kept for the
+// same 90 days as the GCLID so TC can send the signup to Microsoft's Conversions API.
+const MSCLKID_KEY = "_tc_msclkid";
+
+const getMsclkid = (urlParams: URLSearchParams): string | null => {
+  const fresh = urlParams.get("msclkid");
+  try {
+    if (fresh) {
+      const expiryDate = new Date(Date.now() + GCLID_EXPIRY_MS).toISOString();
+      localStorage.setItem(MSCLKID_KEY, JSON.stringify({ msclkid: fresh, expiryDate }));
+      return fresh;
+    }
+    const raw = localStorage.getItem(MSCLKID_KEY);
+    if (raw) {
+      const record = JSON.parse(raw) as { msclkid: string; expiryDate: string };
+      if (Date.now() < new Date(record.expiryDate).getTime()) return record.msclkid;
+    }
+  } catch {
+    // ignore parse/storage errors
+  }
+  return fresh;
+};
+
 const setAttribution = (
   params: Record<string, string>,
   source: string,
@@ -161,6 +184,10 @@ const getTrackingParams = (): Record<string, string> => {
       }
   }
 
+  const msclkidParam = urlParams.get("msclkid");
+  const msclkid = getMsclkid(urlParams);
+  if (msclkid) params.msclkid = msclkid;
+
   const hasUTM = urlParams.has("utm_source");
   const utmSource = urlParams.get("utm_source");
   const utmCampaign = urlParams.get("utm_campaign");
@@ -188,6 +215,13 @@ const getTrackingParams = (): Record<string, string> => {
     urlParams.get("wbraid");
   if (freshClickId) {
     setAttribution(params, "google", storedCampaign || getPageInfo(), "cpc");
+    return params;
+  }
+
+  // Same for Microsoft Ads: an msclkid without UTMs is a paid Bing click, not
+  // organic bing.com traffic.
+  if (msclkidParam) {
+    setAttribution(params, "bing", storedCampaign || getPageInfo(), "cpc");
     return params;
   }
 
