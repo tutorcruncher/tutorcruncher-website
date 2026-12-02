@@ -1,4 +1,5 @@
 import { Content } from "@prismicio/client";
+import { SliceContext } from "@/types/slice-context";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import type { JSX } from "react";
 
@@ -9,7 +10,7 @@ import { Hero as HeroComponent } from "@/components/ui/hero";
 /**
  * Props for `Hero`.
  */
-export type HeroProps = SliceComponentProps<Content.HeroSlice>;
+export type HeroProps = SliceComponentProps<Content.HeroSlice, SliceContext>;
 
 /**
  * Component for "Hero" Slices.
@@ -31,7 +32,7 @@ const Hero = ({ slice, context }: HeroProps): JSX.Element => {
     );
   }
 
-  const showHeroActions = (context as any)?.showHeroActions === true;
+  const showHeroActions = context?.showHeroActions === true;
 
   return (
     <HeroComponent
