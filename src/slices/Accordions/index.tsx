@@ -25,7 +25,9 @@ const Accordions = ({ slice }: AccordionsProps): JSX.Element => {
     <AccordionsList
       heading={<PrismicRichText field={slice.primary.heading} />}
       backgroundColour={
-        slice.primary.background_colour.toLowerCase() as "cream" | "blue"
+        (slice.primary.background_colour?.toLowerCase() ?? "cream") as
+          | "cream"
+          | "blue"
       }
       items={formattedItems}
     />
