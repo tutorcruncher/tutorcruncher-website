@@ -4,14 +4,17 @@ import Link from "next/link";
 import { Heading } from "@/components/ui/heading";
 import { PrismicDocument } from "@prismicio/client";
 import { formatMetaData } from "@/helpers/metaData";
+import { resolveRedirect } from "@/helpers/redirects";
 import { Metadata } from "next";
 
 const BASE_URL = "https://tutorcruncher.com";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const url = `https://tutorcruncher.com`;
-
-  return formatMetaData("Sitemap | TutorCruncher", "", url);
+  return formatMetaData(
+    "Sitemap | TutorCruncher",
+    "Browse every page on the TutorCruncher website: features, solutions, regional pricing, integrations and Knowledge Hub articles for tutoring businesses.",
+    `${BASE_URL}/sitemap`,
+  );
 }
 
 function formatTitle(input: string, capitalise: boolean) {
@@ -26,11 +29,11 @@ function formatEntries(
   parent: { title: string; url: string } | null,
   pathFormatter: (doc: PrismicDocument) => string,
   prefix = "",
-  capitalise = false
+  capitalise = false,
 ) {
   const children = docs.map((doc) => ({
     title: `${prefix}${formatTitle(doc.uid, capitalise)}`,
-    url: `${BASE_URL}/${pathFormatter(doc)}`,
+    url: `${BASE_URL}${resolveRedirect(`/${pathFormatter(doc)}`)}`,
   }));
 
   return parent
@@ -87,19 +90,19 @@ export default async function sitemap() {
     formatEntries(
       solutions,
       { title: "Solutions", url: null },
-      (doc) => `solutions/${doc.uid}`
+      (doc) => `solutions/${doc.uid}`,
     ),
     formatEntries(
       features,
       { title: "Features", url: "/features" },
-      (doc) => `features/${doc.uid}`
+      (doc) => `features/${doc.uid}`,
     ),
     formatEntries(
       pricing,
       { title: "Pricing", url: "/pricing" },
       (doc) => `pricing/${doc.uid}`,
       "Pricing - ",
-      true
+      true,
     ),
     {
       parent: { title: "Knowledge Hub", url: "/blog" },

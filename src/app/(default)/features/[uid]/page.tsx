@@ -6,6 +6,9 @@ import { createClient } from "prismicio";
 import { SliceZone } from "@prismicio/react";
 import { components } from "slices";
 
+import { RenderSchemas } from "@/components/schema";
+import { buildFaqSchemaFromSlices } from "@/schema/structured-data";
+
 export async function generateMetadata({ params }): Promise<Metadata> {
   try {
     const client = createClient();
@@ -33,12 +36,18 @@ const FeaturePage = async ({ params }) => {
   try {
     const client = createClient();
     const content = await client.getByUID("feature", params.uid);
+    // One FAQPage for every FAQ on the page, however many Faqs slices it's
+    // split across, so AI answers and rich results can lift each answer.
+    const faqSchema = buildFaqSchemaFromSlices(content.data.slices);
     return (
-      <SliceZone
-        slices={content.data.slices}
-        components={components}
-        context={{ showHeroActions: true }}
-      />
+      <>
+        {faqSchema ? <RenderSchemas schemas={[faqSchema]} /> : null}
+        <SliceZone
+          slices={content.data.slices}
+          components={components}
+          context={{ showHeroActions: true, pageFaqSchema: true }}
+        />
+      </>
     );
   } catch {
     return notFound();

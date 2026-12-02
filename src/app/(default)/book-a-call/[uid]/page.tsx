@@ -1,10 +1,24 @@
+import { Metadata } from "next/types";
+
 import { CallBooker } from "@/components/features/call-booker";
 import { Body } from "@/components/ui/body";
 import { Heading } from "@/components/ui/heading";
 import { Hero } from "@/components/ui/hero";
+import { formatMetaData } from "@/helpers/metaData";
 
 import { reps } from "../data";
 import styles from "./book-a-call.module.scss";
+
+// Per-rep booking pages duplicate /book-a-call, so they're noindexed (and left
+// out of the sitemap) — /book-a-call is the one to rank.
+export async function generateMetadata({ params }): Promise<Metadata> {
+  return formatMetaData(
+    "Book a Call | TutorCruncher",
+    "Book a call with the TutorCruncher team for a personalized demo of our tutoring management software, tailored to your business.",
+    `https://tutorcruncher.com/book-a-call/${params.uid}`,
+    true,
+  );
+}
 
 const BookACallUserPage = async ({ params, searchParams }) => {
   const rb = searchParams.rb;
@@ -14,7 +28,8 @@ const BookACallUserPage = async ({ params, searchParams }) => {
   const errorComponent = (
     <Body containerSize="medium" background="cream">
       <p className="text-center">
-        Invalid support link. Please contact your account manager to request a new support link.
+        Invalid support link. Please contact your account manager to request a
+        new support link.
       </p>
     </Body>
   );
@@ -36,7 +51,7 @@ const BookACallUserPage = async ({ params, searchParams }) => {
         {
           method: "GET",
           cache: "no-store",
-        }
+        },
       );
 
       if (!res.ok) {

@@ -1,19 +1,21 @@
 import { createClient } from "prismicio";
-import { reps } from "./(default)/book-a-call/data";
+import { resolveRedirect } from "@/helpers/redirects";
 
 const BASE_URL = "https://tutorcruncher.com";
+
+const toUrl = (path: string) => `${BASE_URL}${resolveRedirect(`/${path}`)}`;
 
 const formatEntries = (docs, pathFormatter) =>
   Array.isArray(docs)
     ? docs.map((doc) => ({
-        url: `${BASE_URL}/${pathFormatter(doc)}`,
+        url: toUrl(pathFormatter(doc)),
         lastModified: new Date(doc.last_publication_date)
           .toISOString()
           .split("T")[0],
       }))
     : [
         {
-          url: `${BASE_URL}/${pathFormatter(docs)}`,
+          url: toUrl(pathFormatter(docs)),
           lastModified: new Date(docs.last_publication_date)
             .toISOString()
             .split("T")[0],
@@ -60,21 +62,33 @@ export default async function sitemap() {
   const articleEntries = formatEntries(articles, (doc) => `blog/${doc.uid}`);
   const solutionEntries = formatEntries(
     solutions,
-    (doc) => `solutions/${doc.uid}`
+    (doc) => `solutions/${doc.uid}`,
   );
   const featureEntries = formatEntries(
     features,
-    (doc) => `features/${doc.uid}`
+    (doc) => `features/${doc.uid}`,
   );
   const featureLandingEntries = formatEntries(
     featuresLanding,
-    () => "features"
+    () => "features",
   );
   const integrationEntries = formatEntries(
     integrationsLanding,
-    () => "integrations"
+    () => "integrations",
   );
-  const pricingEntries = formatEntries(pricing, (doc) => `pricing/${doc.uid}`);
+  // /pricing itself only redirects by location, but it is the x-default in the
+  // regional pages' hreflang set, so it is listed alongside them.
+  const pricingEntries = [
+    {
+      url: toUrl("pricing"),
+      lastModified: pricing
+        .map((doc) => doc.last_publication_date)
+        .sort()
+        .at(-1)
+        ?.split("T")[0],
+    },
+    ...formatEntries(pricing, (doc) => `pricing/${doc.uid}`),
+  ];
   const usLandingEntries = usLanding
     ? formatEntries(usLanding, () => "us")
     : [];
@@ -84,12 +98,6 @@ export default async function sitemap() {
   const contactEntries = formatEntries(contact, () => "contact");
   const reviewEntries = formatEntries(reviews, () => "reviews");
   const releasesEntries = formatEntries(releases, () => "changes");
-
-  // Static Pages
-  const bookACallEntries = reps.map((rep) => ({
-    url: `${BASE_URL}/book-a-call/${rep.hermes_admin_id}`,
-    lastModified: new Date("2024-12-17").toISOString(),
-  }));
 
   return [
     ...homeEntries,
@@ -105,6 +113,5 @@ export default async function sitemap() {
     ...contactEntries,
     ...reviewEntries,
     ...releasesEntries,
-    ...bookACallEntries,
   ];
 }

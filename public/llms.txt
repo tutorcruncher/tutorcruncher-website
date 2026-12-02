@@ -1,26 +1,42 @@
 # TutorCruncher
 
-> TutorCruncher is business-management software for tutoring, coaching and teaching agencies. It handles scheduling, invoicing, payments, CRM, contractor management, and integrations. Used by hundreds of agencies in 30+ countries.
+> TutorCruncher is business-management software for tutoring, coaching and teaching agencies. It handles scheduling, invoicing, payments, CRM, contractor management, and integrations. Trusted by 1,800+ tutoring companies in 30+ countries.
 
 ## Key information
 
 - **Industry**: Education / EdTech / SaaS
 - **Customers**: Tutoring agencies, coaching businesses, education providers
 - **Geographies**: UK, US, Australia, Canada, New Zealand, Ireland, and more
-- **Pricing model**: Pay-as-you-go (per-lesson fee), Startup, Enterprise tiers — see /pricing
+- **Pricing model**: Pay-as-you-go (per-lesson fee), Startup, Enterprise tiers — prices are set per region; see the regional pricing pages below
 - **Auth integrations**: Email, Google, Apple
 - **Payment integrations**: Stripe, GoCardless
-- **Other integrations**: Xero, QuickBooks, Mailchimp, Zapier, Zoom, Daily.co, Lessonspace
+- **Online classrooms**: Bobbin, Lessonspace, Zoom, Pencil Spaces, Bitpaper, ClassIn, MeritHub
+- **Other integrations**: Xero, QuickBooks, Mailchimp, Zapier, Daily.co
 
 ## Product
 
 - [Features](https://tutorcruncher.com/features) — overview of every feature
 - [Integrations](https://tutorcruncher.com/integrations) — full integration catalogue
-- [Solutions](https://tutorcruncher.com/solutions) — by use case
-- [Pricing](https://tutorcruncher.com/pricing) — tiers, fees, calculator
-- [Pricing calculator](https://tutorcruncher.com/pricing-calculator) — interactive estimate
+- [TutorCruncher for US tutoring businesses](https://tutorcruncher.com/us) — USD billing, ACH payments and US-specific setup
+- Solutions by business size: [Pay-as-you-go](https://tutorcruncher.com/solutions/payg), [Startup](https://tutorcruncher.com/solutions/startup), [Enterprise](https://tutorcruncher.com/solutions/enterprise)
 - [Reviews](https://tutorcruncher.com/reviews) — customer testimonials
 - [Blog](https://tutorcruncher.com/blog) — articles and product updates
+
+## Pricing
+
+Prices and fees differ by region. Each regional page lists all three tiers in local currency:
+
+- [UK pricing (GBP)](https://tutorcruncher.com/pricing/gb)
+- [US pricing (USD)](https://tutorcruncher.com/pricing/us)
+- [Europe pricing (EUR)](https://tutorcruncher.com/pricing/eu)
+- [Australia pricing (AUD)](https://tutorcruncher.com/pricing/au)
+- [Canada pricing (CAD)](https://tutorcruncher.com/pricing/ca)
+- [South Africa pricing (ZAR)](https://tutorcruncher.com/pricing/za)
+- [Pricing calculator](https://tutorcruncher.com/pricing-calculator/gb) — interactive monthly cost estimate
+
+## Bobbin
+
+- [Bobbin](https://withbobbin.com) — TutorCruncher's lesson platform for interactive online and in-person lessons: lesson planning, auto-transcription and lesson reports, with Lessonspace's online whiteboard built in. Integrates directly with TutorCruncher.
 
 ## Developer / API
 
@@ -38,7 +54,7 @@ The REST API exposes appointments (lessons), services (jobs), clients, contracto
 
 ## Legal
 
-- [Privacy policy](https://tutorcruncher.com/privacy-policy)
+- [Privacy policy](https://tutorcruncher.com/privacy)
 - [Terms and conditions](https://tutorcruncher.com/user-terms-and-conditions.txt)
 
 ## Sitemap

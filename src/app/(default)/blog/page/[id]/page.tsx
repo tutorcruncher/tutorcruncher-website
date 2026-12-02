@@ -1,8 +1,21 @@
+import { Metadata } from "next/types";
+
+import { formatMetaData } from "@/helpers/metaData";
 import ArticlesLayout from "@/layouts/articles";
 import { fetchArticles } from "@/lib/prismic/articles";
 import { createClient } from "prismicio";
 
 const PER_PAGE = 9;
+
+export async function generateMetadata({ params }): Promise<Metadata> {
+  const page = params.id;
+
+  return formatMetaData(
+    `Tutoring Business Blog: Page ${page} | TutorCruncher`,
+    `Page ${page} of the TutorCruncher blog: practical guides, tips and customer stories for running and growing a tutoring business.`,
+    `https://tutorcruncher.com/blog/page/${page}`,
+  );
+}
 
 const BlogListPage = async ({ params }) => {
   const client = createClient();
@@ -18,7 +31,7 @@ const BlogListPage = async ({ params }) => {
         direction: "desc",
       },
       fetchLinks: "category.title",
-    }
+    },
   );
 
   const totalPages = Math.ceil(total_results_size / PER_PAGE);
