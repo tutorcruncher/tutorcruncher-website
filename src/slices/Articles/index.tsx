@@ -28,10 +28,16 @@ const Articles = async ({
   const background = backgroundColor(slice.primary.background_colour);
 
   if (variation === "articlesByCategory") {
+    // An editor can leave the category empty. Querying with an undefined id
+    // makes Prismic reject the request and fails the whole build, so fall
+    // back to the latest articles instead.
+    const categoryFilter = prismic.isFilled.contentRelationship(
+      primary.category
+    )
+      ? [prismic.filter.at("my.article.category", primary.category.id)]
+      : [];
     const { results } = await client.getByType("article", {
-      // @ts-ignore
-      // https://community.prismic.io/t/content-relationship-types-within-another-content-relationship-in-a-slice/13866/3
-      filters: [prismic.filter.at("my.article.category", primary.category.id)],
+      filters: categoryFilter,
       ...queryOptions,
     });
 
@@ -46,7 +52,12 @@ const Articles = async ({
   }
 
   // Fetch articles by IDs or fallback to latest articles
-  const articleIds = primary.articles?.map((item) => item.article.id) || [];
+  // Skip empty rows so an unfilled link can't put an undefined id in the query.
+  const articleIds =
+    primary.articles
+      ?.map((item) => item.article)
+      .filter(prismic.isFilled.contentRelationship)
+      .map((article) => article.id) || [];
   const { results: posts } = articleIds.length
     ? await client.getByIDs(articleIds, queryOptions)
     : await client.getByType("article", queryOptions);
