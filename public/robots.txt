@@ -1,8 +1,10 @@
+# /_next/ (JS, CSS and optimised images) must stay crawlable: search engines
+# need it to render pages. /tutoring-online/ is not blocked either — its old
+# URLs 301 to their new homes, and crawlers can only follow redirects they're
+# allowed to fetch.
 User-agent: *
 
 Disallow: /api/
-Disallow: /_next/
-Disallow: /tutoring-online/
 Disallow: /us/blog/
 Disallow: /gb/blog/
 
@@ -28,8 +30,6 @@ User-agent: Amazonbot
 User-agent: cohere-ai
 User-agent: Diffbot
 Disallow: /api/
-Disallow: /_next/
-Disallow: /tutoring-online/
 Disallow: /us/blog/
 Disallow: /gb/blog/
 Allow: /

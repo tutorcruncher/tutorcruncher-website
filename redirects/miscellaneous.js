@@ -109,19 +109,25 @@ const miscellaneousRedirects = [
   },
   {
     source: "/split-payments-details",
-    destination: "https://help.tutorcruncher.com/en/articles/8250106-split-payments-guide",
+    destination: "https://help.tutorcruncher.com/en/articles/14182729-split-payments-guide-uk",
     permanent: true,
     statusCode: 301,
   },
   {
     source: "/tc-socket",
-    destination: "https://help.tutorcruncher.com/en/articles/8255881-getting-started-with-tutorcruncher-socket",
+    destination: "https://help.tutorcruncher.com/en/articles/14182719-getting-started-with-tutorcruncher-socket",
     permanent: true,
     statusCode: 301,
   },
   {
     source: "/tutoring-online/zapier",
     destination: "https://help.tutorcruncher.com/en/articles/8250193-integrating-tutorcruncher-with-other-apps-via-zapier",
+    permanent: true,
+    statusCode: 301,
+  },
+  {
+    source: "/crm",
+    destination: "/features/tutor-client-student-management",
     permanent: true,
     statusCode: 301,
   },

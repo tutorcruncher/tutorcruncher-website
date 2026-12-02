@@ -1,37 +1,17 @@
-"use client";
+import { Metadata } from "next/types";
 
-import { useEffect } from "react";
+import { formatMetaData } from "@/helpers/metaData";
 
-declare global {
-  interface Window {
-    ga?: () => void;
-  }
+import { LoginRedirect } from "./login-redirect";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return formatMetaData(
+    "TutorCruncher Login",
+    "Log in to your TutorCruncher account to manage lessons, clients, tutors and invoices. Tutors, clients, students and admins all sign in here.",
+    "https://tutorcruncher.com/login-redirect",
+  );
 }
 
-const LoginRedirectPage = () => {
-  useEffect(() => {
-    const checkGA = () => {
-      if (
-        window.dataLayer &&
-        window.dataLayer.some(
-          (event: Record<string, string>) => event.event === "gtm.js"
-        )
-      ) {
-        window.location.href = "https://secure.tutorcruncher.com/";
-      } else {
-        setTimeout(checkGA, 500);
-      }
-    };
-
-    checkGA();
-  }, []);
-
-  return (
-    <p className="text-center">
-      Redirecting you to TutorCruncher’s login page. If that doesn&apos;t
-      happen, please click here.
-    </p>
-  );
-};
+const LoginRedirectPage = () => <LoginRedirect />;
 
 export default LoginRedirectPage;

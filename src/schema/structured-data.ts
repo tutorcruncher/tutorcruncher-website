@@ -2,6 +2,8 @@
 // editable in Prismic by emitting baseline Organization / SoftwareApplication / Product
 // data that doesn't change page-to-page and shouldn't depend on a CMS round-trip.
 
+import { asText, Content } from "@prismicio/client";
+
 const SITE_URL = "https://tutorcruncher.com";
 
 export const organizationSchema = {
@@ -134,6 +136,43 @@ export function buildFaqSchema(faqs: FaqEntry[]) {
   };
 }
 
+/**
+ * One FAQPage covering every Faqs slice on a page.
+ *
+ * Google expects a single FAQPage per URL, but each Faqs slice emits its own
+ * by default — so a page with several (the pricing pages have four) ended up
+ * with several competing blocks. Pages that call this must pass
+ * `context={{ pageFaqSchema: true }}` to their SliceZone so the slices stop
+ * emitting their own.
+ */
+export function buildFaqSchemaFromSlices(
+  slices: { slice_type: string }[] | null | undefined,
+) {
+  const faqs = (slices ?? [])
+    .filter((slice): slice is Content.FaqsSlice => slice.slice_type === "faqs")
+    .flatMap((slice) => slice.primary?.faqs ?? [])
+    .map((faq) => ({
+      question: faq.question,
+      answer: faq.answer ? asText(faq.answer) : null,
+    }));
+
+  return buildFaqSchema(faqs);
+}
+
+/**
+ * Review figures shown on the site's rating badge (see
+ * src/components/ui/trustpilot-rating). Kept in one place so every regional
+ * pricing page carries the same rating, and so the markup matches what
+ * visitors can see — Google penalises ratings that don't.
+ */
+export const AGGREGATE_RATING = {
+  "@type": "AggregateRating",
+  ratingValue: "4.8",
+  reviewCount: "500",
+  bestRating: "5",
+  worstRating: "1",
+};
+
 interface PricingTierData {
   name: string;
   basePrice: number | string | null | undefined;
@@ -178,6 +217,7 @@ export function buildProductSchema(
     operatingSystem: "Web",
     publisher: { "@id": `${SITE_URL}/#organization` },
     url: `${SITE_URL}/pricing/${region}`,
+    aggregateRating: AGGREGATE_RATING,
     offers: tiers
       .map((tier) => {
         if (tier.basePrice == null || tier.basePrice === "") return null;

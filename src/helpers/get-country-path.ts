@@ -1,4 +1,10 @@
-const countryToPricingMap = {
+/**
+ * Which regional pricing page (/pricing/<key>) serves visitors from each
+ * country (ISO 3166-1 alpha-2, lower case). Drives both the /pricing location
+ * redirect and the hreflang tags on the regional pricing pages, so the two
+ * always agree.
+ */
+export const countryToPricingMap: Record<string, string[]> = {
   au: ["au"],
   ca: ["ca"],
   eu: [
@@ -19,10 +25,10 @@ const countryToPricingMap = {
     "nl",
     "pt",
     "sk",
-    "sl",
+    "si",
     "es",
   ],
-  gb: ["gb", "bg", "hr", "cz", "hu", "pl", "ro", "sw"],
+  gb: ["gb", "bg", "hr", "cz", "hu", "pl", "ro", "se"],
   us: ["us"],
   za: ["za"],
 };

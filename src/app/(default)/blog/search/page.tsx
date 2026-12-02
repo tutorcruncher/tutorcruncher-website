@@ -1,8 +1,22 @@
 import * as prismic from "@prismicio/client";
 
+import { Metadata } from "next/types";
+
+import { formatMetaData } from "@/helpers/metaData";
 import ArticlesLayout from "@/layouts/articles";
 import { fetchArticles } from "@/lib/prismic/articles";
 import { createClient } from "prismicio";
+
+// Search results are thin, near-duplicate listings, so keep them out of the
+// index; the description is a fallback for anywhere the URL is still shown.
+export async function generateMetadata(): Promise<Metadata> {
+  return formatMetaData(
+    "Search the Blog | TutorCruncher",
+    "Search the TutorCruncher blog for guides and advice on running, marketing and growing a tutoring business.",
+    "https://tutorcruncher.com/blog/search",
+    true,
+  );
+}
 
 const BlogListPage = async ({ searchParams }) => {
   const { query, category } = searchParams;

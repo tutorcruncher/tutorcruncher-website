@@ -5,17 +5,35 @@ import { Hero } from "@/components/ui/hero";
 import { formatMetaData } from "@/helpers/metaData";
 import { fetchPricingPageByUid } from "@/lib/prismic/pricing";
 import { RenderSchemas } from "@/components/schema";
-import { buildProductSchema } from "@/schema/structured-data";
+import {
+  buildFaqSchemaFromSlices,
+  buildProductSchema,
+} from "@/schema/structured-data";
+import {
+  fetchPricingAlternates,
+  regionalPricingUrl,
+} from "@/helpers/pricing-alternates";
 import { SliceZone } from "@prismicio/react";
 import { components } from "slices";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }): Promise<Metadata> {
   try {
-    const { meta } = await fetchPricingPageByUid(params.uid);
-    const url = `https://tutorcruncher.com/pricing`;
+    const [{ meta }, languages] = await Promise.all([
+      fetchPricingPageByUid(params.uid),
+      fetchPricingAlternates(),
+    ]);
+    // Each regional page is its own canonical (it used to point at /pricing,
+    // which is only a location redirect) and links its siblings via hreflang.
+    const url = regionalPricingUrl(params.uid);
 
-    return formatMetaData(meta.title, meta.description, url);
+    return formatMetaData(
+      meta.title,
+      meta.description,
+      url,
+      undefined,
+      languages,
+    );
   } catch {
     return null;
   }
@@ -24,7 +42,7 @@ export async function generateMetadata({ params }): Promise<Metadata> {
 const PricingPage = async ({ params }) => {
   try {
     const { heading, schemas, slices, pricing } = await fetchPricingPageByUid(
-      params.uid
+      params.uid,
     );
     const region = params.uid;
     const productSchema = buildProductSchema(region, pricing.currency, [
@@ -47,12 +65,27 @@ const PricingPage = async ({ params }) => {
           "Flat fee for very large agencies. Includes dedicated account management.",
       },
     ]);
+    const faqSchema = buildFaqSchemaFromSlices(slices);
+    // The product schema above is the single source for this page's software
+    // entity, with region-correct prices and a consistent rating. Drop any
+    // WebApplication/SoftwareApplication attached in Prismic: it was only on
+    // some regions, always priced in GBP, and duplicated the entity.
+    const cmsSchemas = (schemas ?? []).filter(
+      (schema) =>
+        !["WebApplication", "SoftwareApplication"].includes(schema?.["@type"]),
+    );
     return (
       <>
-        <RenderSchemas schemas={[productSchema, ...(schemas ?? [])]} />
+        <RenderSchemas
+          schemas={[productSchema, faqSchema, ...cmsSchemas].filter(Boolean)}
+        />
         <Hero heading={heading} headingVariant="div" />
         <PricingTiers region={region} pricing={pricing} />
-        <SliceZone slices={slices} components={components} />
+        <SliceZone
+          slices={slices}
+          components={components}
+          context={{ pageFaqSchema: true }}
+        />
       </>
     );
   } catch {

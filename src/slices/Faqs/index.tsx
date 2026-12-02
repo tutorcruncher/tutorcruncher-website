@@ -10,12 +10,15 @@ import { buildFaqSchema } from "@/schema/structured-data";
 /**
  * Props for `Faqs`.
  */
-export type FaqsProps = SliceComponentProps<Content.FaqsSlice>;
+export type FaqsProps = SliceComponentProps<
+  Content.FaqsSlice,
+  { pageFaqSchema?: boolean }
+>;
 
 /**
  * Component for "Faqs" Slices.
  */
-const Faqs = async ({ slice }: FaqsProps): Promise<JSX.Element> => {
+const Faqs = async ({ slice, context }: FaqsProps): Promise<JSX.Element> => {
   const faqs = slice.primary.faqs;
   const background = backgroundColor(slice.primary.background_colour);
   const title = slice.primary.title || "Frequently Asked Questions";
@@ -25,12 +28,17 @@ const Faqs = async ({ slice }: FaqsProps): Promise<JSX.Element> => {
       answer: <PrismicRichText field={faq.answer} />,
     };
   });
-  const faqSchema = buildFaqSchema(
-    faqs.map((faq) => ({
-      question: faq.question,
-      answer: asText(faq.answer),
-    }))
-  );
+  // Pages that emit one merged FAQPage for all their Faqs slices (see
+  // buildFaqSchemaFromSlices) set `pageFaqSchema` so this slice doesn't add a
+  // second, competing block.
+  const faqSchema = context?.pageFaqSchema
+    ? null
+    : buildFaqSchema(
+        faqs.map((faq) => ({
+          question: faq.question,
+          answer: asText(faq.answer),
+        })),
+      );
 
   return (
     <section

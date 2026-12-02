@@ -7,9 +7,11 @@ import { formatMetaData } from "@/helpers/metaData";
 export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const url = `https://tutorcruncher.com`;
-
-  return formatMetaData("SMS Pricing | TutorCruncher", "", url);
+  return formatMetaData(
+    "SMS Pricing | TutorCruncher",
+    "See what it costs to send SMS messages to clients and tutors from TutorCruncher, with per-message prices by country in US dollars and pounds sterling.",
+    "https://tutorcruncher.com/sms-pricing",
+  );
 }
 
 export default async function PricingPage() {
