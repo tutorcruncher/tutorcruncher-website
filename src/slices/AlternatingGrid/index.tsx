@@ -1,3 +1,4 @@
+import { asLink, isFilled } from "@prismicio/client";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import type { JSX } from "react";
 
@@ -22,10 +23,10 @@ const AlternatingGrid = ({ slice }: TextImageGridProps): JSX.Element => {
       image: item.image,
       imagePosition: item.image_postion,
       button:
-        item.button_text && item.button_link
+        item.button_text && isFilled.link(item.button_link)
           ? {
               text: item.button_text,
-              url: item.button_link.url,
+              url: asLink(item.button_link),
             }
           : undefined,
     };
@@ -41,7 +42,9 @@ const AlternatingGrid = ({ slice }: TextImageGridProps): JSX.Element => {
         ) : undefined
       }
       backgroundColour={
-        slice.primary.background_colour.toLowerCase() as "cream" | "blue"
+        (slice.primary.background_colour?.toLowerCase() ?? "cream") as
+          | "cream"
+          | "blue"
       }
       items={formattedItems}
       variation={slice.variation}

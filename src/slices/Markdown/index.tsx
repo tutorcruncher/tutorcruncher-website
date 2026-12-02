@@ -1,14 +1,17 @@
 import { Content } from "@prismicio/client";
+import { SliceContext } from "@/types/slice-context";
 import { SliceComponentProps } from "@prismicio/react";
 import ReactMarkdown from "react-markdown";
-import { RichText } from "prismic-reactjs";
 import { Body } from "@/components/ui/body";
 import remarkGfm from "remark-gfm";
 
 /**
  * Props for `Markdown`.
  */
-export type MarkdownProps = SliceComponentProps<Content.MarkdownSlice>;
+export type MarkdownProps = SliceComponentProps<
+  Content.MarkdownSlice,
+  SliceContext
+>;
 
 /**
  * Component for "Markdown" Slices.
@@ -17,14 +20,13 @@ const Markdown = ({ slice, index, context }: MarkdownProps): JSX.Element => {
   const rawMarkdown = Array.isArray(slice.primary.markdown)
     ? slice.primary.markdown.map((block) => block.text).join("\n")
     : "";
-  
-  const isPrivacyPage = (context as any)?.isPrivacyPage === true;
+
+  const isPrivacyPage = context?.isPrivacyPage === true;
   // Inside a blog article the content should flow with the surrounding text,
   // so drop the section padding.
-  const isArticle = (context as any)?.isArticle === true;
-  const spacing =
-    (isPrivacyPage && index > 0) || isArticle ? "none" : "small";
-  
+  const isArticle = context?.isArticle === true;
+  const spacing = (isPrivacyPage && index > 0) || isArticle ? "none" : "small";
+
   return (
     <section>
       <Body containerSize="small" spacing={spacing}>
