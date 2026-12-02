@@ -1,4 +1,4 @@
-import { Content } from "@prismicio/client";
+import { Content, isFilled } from "@prismicio/client";
 import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 
 import { TestimonialSlider } from "@/components/features/testimonials/testimonial-slider";
@@ -23,9 +23,11 @@ const Testimonials = async ({ slice }: TestimonialsProps) => {
   const client = createClient();
 
   let testimonials = [];
-  const testimonialIds = slice.primary.testimonials.map(
-    (item) => item.testimonial.id
-  );
+  // Skip empty rows so an unfilled link can't put an undefined id in the query.
+  const testimonialIds = slice.primary.testimonials
+    .map((item) => item.testimonial)
+    .filter(isFilled.contentRelationship)
+    .map((testimonial) => testimonial.id);
 
   if (testimonialIds.length !== 0) {
     const { results } = await client.getByIDs(testimonialIds, queryOptions);
