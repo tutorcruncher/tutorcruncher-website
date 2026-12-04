@@ -4,6 +4,7 @@ import Accordions from "./Accordions";
 import Articles from "./Articles";
 import Body from "./Body";
 import CallToAction from "./CallToAction";
+import ComparisonTable from "./ComparisonTable";
 import Faqs from "./Faqs";
 import Hero from "./Hero";
 import HomePricing from "./HomePricing";
@@ -24,6 +25,7 @@ export const components = {
 	articles: Articles,
 	body_text: Body,
 	call_to_action: CallToAction,
+	comparison_table: ComparisonTable,
 	faqs: Faqs,
 	hero: Hero,
 	home_pricing: HomePricing,

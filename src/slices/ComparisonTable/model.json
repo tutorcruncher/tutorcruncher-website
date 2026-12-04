@@ -1,0 +1,52 @@
+{
+  "id": "comparison_table",
+  "type": "SharedSlice",
+  "name": "ComparisonTable",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "docURL": "...",
+      "version": "initial",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading",
+            "placeholder": ""
+          }
+        },
+        "subheading": {
+          "type": "Text",
+          "config": {
+            "label": "Subheading",
+            "placeholder": ""
+          }
+        },
+        "table": {
+          "type": "Table",
+          "config": {
+            "label": "Table (header row: blank, TutorCruncher, others. Cells: Yes, No or text)"
+          }
+        },
+        "background_colour": {
+          "type": "Select",
+          "config": {
+            "label": "Background colour",
+            "placeholder": "",
+            "default_value": "White",
+            "options": [
+              "Cream",
+              "Blue",
+              "White"
+            ]
+          }
+        }
+      },
+      "items": {}
+    }
+  ],
+  "description": "Compare TutorCruncher with other products"
+}
