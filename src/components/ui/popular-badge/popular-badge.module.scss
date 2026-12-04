@@ -1,0 +1,14 @@
+.popularBadge {
+  position: absolute;
+  top: 0;
+  right: grid(10);
+  transform: translateY(-50%);
+  padding: grid(1.5) grid(4);
+  border-radius: $border-radius--medium;
+  background-color: $steel-blue;
+  color: $white;
+  font-size: $font-size--base;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}

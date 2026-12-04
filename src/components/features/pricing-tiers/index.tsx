@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Action } from "@/components/ui/action";
 import { Body } from "@/components/ui/body";
 import { PillCard } from "@/components/ui/pill-card";
+import { PopularBadge } from "@/components/ui/popular-badge";
 import { TickSvg } from "@/svgs/tick";
 
 import styles from "./pricing-tiers.module.scss";
@@ -67,6 +68,7 @@ export const PricingTiers = ({ region, pricing }) => {
         {TIERS.map((tier) => {
           return (
             <div className={styles.pricingTier} key={tier.pricing}>
+              {tier.mostPopular && <PopularBadge />}
               <TierPricing tier={tier} pricing={pricing} region={region} />
               {tier.featuresList
                 .map((featuresList) => (

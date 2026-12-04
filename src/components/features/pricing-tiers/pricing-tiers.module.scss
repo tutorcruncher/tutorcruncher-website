@@ -13,6 +13,7 @@ $tierPadding: grid(8);
   }
 
   .pricingTier {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: grid(6);
