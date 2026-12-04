@@ -14,10 +14,13 @@ import DiginiusAnalytics from "@/components/diginius-analytics";
 import Image from "next/image";
 import Script from "next/script";
 import { organizationSchema } from "@/schema/structured-data";
+import { fetchFeatureLinks } from "@/lib/prismic/features";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export default async function RootLayout({ children }) {
+  const featureLinks = await fetchFeatureLinks();
+
   return (
     <html lang="en" className={inter.className}>
       <head>
@@ -45,7 +48,7 @@ export default async function RootLayout({ children }) {
       <body>
         <TrackingProvider>
           <CookieConsentBanner />
-          <Header />
+          <Header featureLinks={featureLinks} />
           <main>{children}</main>
           <Footer />
           <AnimateObserver />
