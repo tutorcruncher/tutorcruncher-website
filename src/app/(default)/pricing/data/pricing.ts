@@ -44,6 +44,7 @@ export const TIERS = [
     pricing: "startup",
     description: "For scaling tutoring companies",
     solutionUrl: "/solutions/startup",
+    mostPopular: true,
     featuresList: [
       {
         heading: "First Class Customer Support",

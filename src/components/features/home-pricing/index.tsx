@@ -3,6 +3,7 @@
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { Body } from "@/components/ui/body";
 import { Heading } from "@/components/ui/heading";
+import { PopularBadge } from "@/components/ui/popular-badge";
 import { TrackedAction } from "@/components/ui/tracked-action";
 import TrackingLink from "@/components/ui/tracking-link/tracking-link";
 import { useTrackedHref } from "@/hooks/use-tracked-href";
@@ -24,6 +25,7 @@ interface Tier {
   startingFrom: Record<Currency, string>;
   pricingKey: string;
   solutionUrl: string;
+  mostPopular?: boolean;
 }
 
 const TIERS: Tier[] = [
@@ -40,6 +42,7 @@ const TIERS: Tier[] = [
     startingFrom: { GBP: "£60", USD: "$80" },
     pricingKey: "startup",
     solutionUrl: "/solutions/startup",
+    mostPopular: true,
   },
   {
     name: "Enterprise",
@@ -74,6 +77,7 @@ export const HomePricing = ({
       <div className={styles.tiers}>
         {TIERS.map((tier) => (
           <div className={styles.tier} key={tier.pricingKey}>
+            {tier.mostPopular && <PopularBadge />}
             <div className={styles.header}>
               <h3 className={styles.name}>{tier.name}</h3>
               <p className={styles.description}>{tier.description}</p>
