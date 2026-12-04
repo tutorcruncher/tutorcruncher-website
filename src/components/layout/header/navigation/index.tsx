@@ -7,6 +7,7 @@ import type { Dispatch, MouseEvent, SetStateAction } from "react";
 import { useEffect, useRef, useState } from "react";
 
 import { Action } from "@/components/ui/action";
+import type { FeatureLink } from "@/lib/prismic/features";
 
 import styles from "./navigation.module.scss";
 import { SolutionsMenu } from "./solutions-menu";
@@ -17,10 +18,11 @@ interface NavigationItem {
   title: string;
   link: string;
   mobileOnly?: boolean;
-  children?: { title: string; link: string }[];
+  children?: { title: string; link: string; description?: string }[];
+  wide?: boolean;
 }
 
-const NavigationItems: NavigationItem[] = [
+const getNavigationItems = (featureLinks: FeatureLink[]): NavigationItem[] => [
   {
     title: "Home",
     link: "/",
@@ -33,6 +35,10 @@ const NavigationItems: NavigationItem[] = [
   {
     title: "Features",
     link: "/features",
+    wide: true,
+    children: featureLinks.length
+      ? [...featureLinks, { title: "View all features", link: "/features" }]
+      : undefined,
   },
   {
     title: "Integrations",
@@ -55,11 +61,13 @@ const NavigationItems: NavigationItem[] = [
 interface NavigationProps {
   navigationOpen: boolean;
   setNavigationOpen: Dispatch<SetStateAction<boolean>>;
+  featureLinks: FeatureLink[];
 }
 
 export const Navigation = ({
   navigationOpen,
   setNavigationOpen,
+  featureLinks,
 }: NavigationProps) => {
   const pathname = usePathname();
   const [solutionsVisbile, setSolutionsVisible] = useState(false);
@@ -68,11 +76,13 @@ export const Navigation = ({
 
   const handleToggleSolutionsMenu = (event) => {
     event.stopPropagation();
+    setOpenSubMenu(null);
     setSolutionsVisible((prev) => !prev);
   };
 
   const handleToggleSubMenu = (event: MouseEvent, title: string) => {
     event.stopPropagation();
+    setSolutionsVisible(false);
     setOpenSubMenu((prev) => (prev === title ? null : title));
   };
 
@@ -97,6 +107,7 @@ export const Navigation = ({
     if (linkHrefPathname === pathname) {
       setNavigationOpen(false);
       setSolutionsVisible(false);
+      setOpenSubMenu(null);
     }
   };
 
@@ -110,14 +121,14 @@ export const Navigation = ({
   return (
     <nav className={clsx(styles.primaryNav, [navigationOpen && styles.open])}>
       <ul>
-        {NavigationItems.map((item) => {
+        {getNavigationItems(featureLinks).map((item) => {
           return (
             <li
               key={item.title}
-              ref={item.children ? subMenuRef : undefined}
+              ref={openSubMenu === item.title ? subMenuRef : undefined}
               className={clsx(styles.hasChildren, {
                 [styles.mobileOnly]: item.mobileOnly,
-                [styles.hasSubMenu]: item.children,
+                [styles.hasSubMenu]: item.children && !item.wide,
               })}
             >
               {item.title === "Solutions" ? (
@@ -143,6 +154,7 @@ export const Navigation = ({
                   <button
                     type="button"
                     onClick={(e) => handleToggleSubMenu(e, item.title)}
+                    aria-expanded={openSubMenu === item.title}
                     className={clsx(
                       styles.navigationLink,
                       openSubMenu === item.title && styles.solutionsVisible
@@ -151,21 +163,28 @@ export const Navigation = ({
                     <span>{item.title}</span>
                     <ChevronDown />
                   </button>
-                  {openSubMenu === item.title ? (
-                    <ul className={styles.subMenu}>
-                      {item.children.map((child) => (
-                        <li key={child.title}>
-                          <Link
-                            href={child.link}
-                            className={styles.subMenuLink}
-                            onClick={(e) => handleLinkClick(e)}
-                          >
-                            {child.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
+                  {/* Hidden rather than unmounted, so crawlers see the links */}
+                  <ul
+                    className={clsx(styles.subMenu, item.wide && styles.wide)}
+                    hidden={openSubMenu !== item.title}
+                  >
+                    {item.children.map((child) => (
+                      <li key={child.link}>
+                        <Link
+                          href={child.link}
+                          className={styles.subMenuLink}
+                          onClick={(e) => handleLinkClick(e)}
+                        >
+                          {child.title}
+                          {child.description ? (
+                            <span className={styles.subMenuDescription}>
+                              {child.description}
+                            </span>
+                          ) : null}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </>
               ) : (
                 <Link
