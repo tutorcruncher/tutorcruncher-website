@@ -4,13 +4,18 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { Action } from "@/components/ui/action";
+import type { FeatureLink } from "@/lib/prismic/features";
 import LogoSvg from "@/svgs/logo";
 
 import styles from "./header.module.scss";
 import { Navigation } from "./navigation";
 import TrackingLink from "@/components/ui/tracking-link/tracking-link";
 
-export const Header = () => {
+interface HeaderProps {
+  featureLinks: FeatureLink[];
+}
+
+export const Header = ({ featureLinks }: HeaderProps) => {
   const [navigationOpen, setNavigationOpen] = useState(false);
 
   const handleNavigationOpen = (isOpen: boolean) => {
@@ -42,6 +47,7 @@ export const Header = () => {
         <Navigation
           navigationOpen={navigationOpen}
           setNavigationOpen={setNavigationOpen}
+          featureLinks={featureLinks}
         />
         <div className={styles.headerActions}>
           <Action href="/login-redirect" variant="outline">

@@ -45,6 +45,10 @@ $header-height: 75px;
     li {
       list-style: none;
     }
+
+    &[hidden] {
+      display: none;
+    }
   }
 
   .subMenuLink {
@@ -71,6 +75,11 @@ $header-height: 75px;
       font-size: $font-size--xxlarge;
       font-family: $font-secondary;
     }
+
+    .subMenuDescription,
+    .subMenuIcon {
+      display: none;
+    }
   }
 
   @include lg-display {
@@ -92,6 +101,73 @@ $header-height: 75px;
 
     .subMenuLink {
       padding: grid(3) grid(5);
+    }
+
+    // Centred under the whole header, rather than under its own menu item
+    .subMenu.wide {
+      display: grid;
+      @include grid-layout(3);
+      gap: grid(2);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - #{grid(10)});
+      max-width: 980px;
+      padding: grid(4);
+
+      &[hidden] {
+        display: none;
+      }
+
+      .subMenuLink {
+        display: flex;
+        align-items: flex-start;
+        gap: grid(3);
+        height: 100%;
+        padding: grid(3) grid(4);
+        border-radius: $border-radius--small;
+        font-weight: 700;
+
+        &:hover {
+          color: $navy-blue;
+          background-color: $baby-blue;
+
+          .subMenuIcon {
+            background-color: $white;
+          }
+        }
+      }
+
+      .subMenuIcon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: grid(10);
+        height: grid(10);
+        border-radius: $border-radius--small;
+        background-color: $baby-blue;
+        color: $steel-blue;
+
+        svg {
+          width: grid(6);
+          height: grid(6);
+        }
+      }
+
+      // "View all features"
+      li:last-child {
+        grid-column: 1 / -1;
+        padding-top: grid(2);
+        border-top: 1px solid $navy-blue-15;
+      }
+    }
+
+    .subMenuDescription {
+      display: block;
+      margin-top: grid(1);
+      font-size: $font-size--small;
+      font-weight: 400;
+      line-height: 1.5;
     }
   }
 }
@@ -118,7 +194,7 @@ $header-height: 75px;
         flex-direction: column;
         gap: grid(4);
         text-align: center;
-        height: 100%;
+        flex: 1 0 auto;
 
         .navigationLink {
           font-size: 40px;
@@ -149,6 +225,11 @@ $header-height: 75px;
         padding: grid(8) grid(4);
         display: flex;
         line-height: normal;
+
+        // Keeps the links on one line on the narrowest desktop screens
+        @media screen and (max-width: 1199px) {
+          padding: grid(8) grid(2);
+        }
 
         &:hover {
           color: $navy-blue-75;
