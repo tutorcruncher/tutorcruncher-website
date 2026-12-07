@@ -152,7 +152,7 @@ export const Navigation = ({
                     onClick={handleToggleSolutionsMenu}
                     className={clsx(
                       styles.navigationLink,
-                      solutionsVisbile && styles.solutionsVisible,
+                      solutionsVisbile && styles.solutionsVisible
                     )}
                   >
                     <span>{item.title}</span>
@@ -171,7 +171,7 @@ export const Navigation = ({
                     aria-expanded={openSubMenu === item.title}
                     className={clsx(
                       styles.navigationLink,
-                      openSubMenu === item.title && styles.solutionsVisible,
+                      openSubMenu === item.title && styles.solutionsVisible
                     )}
                   >
                     <span>{item.title}</span>

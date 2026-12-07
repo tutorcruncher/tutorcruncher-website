@@ -31,7 +31,7 @@ export const SolutionsMenu = ({ solutionsVisbile, setSolutionsVisible }) => {
       ref={menuRef}
       className={clsx(
         styles.solutionsMenu,
-        solutionsVisbile && styles.solutionsVisible,
+        solutionsVisbile && styles.solutionsVisible
       )}
     >
       <button
