@@ -76,7 +76,8 @@ $header-height: 75px;
       font-family: $font-secondary;
     }
 
-    .subMenuDescription {
+    .subMenuDescription,
+    .subMenuIcon {
       display: none;
     }
   }
@@ -118,6 +119,9 @@ $header-height: 75px;
       }
 
       .subMenuLink {
+        display: flex;
+        align-items: flex-start;
+        gap: grid(3);
         height: 100%;
         padding: grid(3) grid(4);
         border-radius: $border-radius--small;
@@ -126,6 +130,27 @@ $header-height: 75px;
         &:hover {
           color: $navy-blue;
           background-color: $baby-blue;
+
+          .subMenuIcon {
+            background-color: $white;
+          }
+        }
+      }
+
+      .subMenuIcon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: grid(10);
+        height: grid(10);
+        border-radius: $border-radius--small;
+        background-color: $baby-blue;
+        color: $steel-blue;
+
+        svg {
+          width: grid(6);
+          height: grid(6);
         }
       }
 

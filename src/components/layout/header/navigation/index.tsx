@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { Action } from "@/components/ui/action";
 import type { FeatureLink } from "@/lib/prismic/features";
 
+import { FEATURES_MENU } from "./features-menu-data";
 import styles from "./navigation.module.scss";
 import { SolutionsMenu } from "./solutions-menu";
 import { ChevronDown } from "@/svgs/chevron-down";
@@ -18,7 +19,12 @@ interface NavigationItem {
   title: string;
   link: string;
   mobileOnly?: boolean;
-  children?: { title: string; link: string; description?: string }[];
+  children?: {
+    title: string;
+    link: string;
+    description?: string;
+    icon?: string;
+  }[];
   wide?: boolean;
 }
 
@@ -37,7 +43,15 @@ const getNavigationItems = (featureLinks: FeatureLink[]): NavigationItem[] => [
     link: "/features",
     wide: true,
     children: featureLinks.length
-      ? [...featureLinks, { title: "View all features", link: "/features" }]
+      ? [
+          ...featureLinks.map(({ uid, title, link, description }) => ({
+            title,
+            link,
+            description: FEATURES_MENU[uid]?.description ?? description,
+            icon: FEATURES_MENU[uid]?.icon,
+          })),
+          { title: "View all features", link: "/features" },
+        ]
       : undefined,
   },
   {
@@ -138,7 +152,7 @@ export const Navigation = ({
                     onClick={handleToggleSolutionsMenu}
                     className={clsx(
                       styles.navigationLink,
-                      solutionsVisbile && styles.solutionsVisible
+                      solutionsVisbile && styles.solutionsVisible,
                     )}
                   >
                     <span>{item.title}</span>
@@ -157,7 +171,7 @@ export const Navigation = ({
                     aria-expanded={openSubMenu === item.title}
                     className={clsx(
                       styles.navigationLink,
-                      openSubMenu === item.title && styles.solutionsVisible
+                      openSubMenu === item.title && styles.solutionsVisible,
                     )}
                   >
                     <span>{item.title}</span>
@@ -175,12 +189,32 @@ export const Navigation = ({
                           className={styles.subMenuLink}
                           onClick={(e) => handleLinkClick(e)}
                         >
-                          {child.title}
-                          {child.description ? (
-                            <span className={styles.subMenuDescription}>
-                              {child.description}
+                          {child.icon ? (
+                            <span className={styles.subMenuIcon}>
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                strokeWidth={1.5}
+                                stroke="currentColor"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  d={child.icon}
+                                />
+                              </svg>
                             </span>
                           ) : null}
+                          <span className={styles.subMenuText}>
+                            {child.title}
+                            {child.description ? (
+                              <span className={styles.subMenuDescription}>
+                                {child.description}
+                              </span>
+                            ) : null}
+                          </span>
                         </Link>
                       </li>
                     ))}

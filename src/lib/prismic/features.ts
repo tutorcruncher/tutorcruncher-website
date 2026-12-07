@@ -20,6 +20,7 @@ export const fetchFeaturesLandingPage = async () => {
 };
 
 export interface FeatureLink {
+  uid: string;
   title: string;
   link: string;
   description?: string;
@@ -40,6 +41,7 @@ export const fetchFeatureLinks = async (): Promise<FeatureLink[]> => {
     return features
       .filter((feature) => feature.data.heading)
       .map((feature) => ({
+        uid: feature.uid,
         title: feature.data.heading,
         link: `/features/${feature.uid}`,
         description: feature.data.list_text,
