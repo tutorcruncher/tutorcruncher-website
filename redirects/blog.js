@@ -850,6 +850,18 @@ const blogRedirects = [
     destination: '/blog/what-are-the-benefits-of-online-tutoring',
     permanent: true,
     statusCode: 301,
+  },
+  {
+    source: '/average-test-prep-tutoring-rates',
+    destination: '/blog/average-tutoring-rates',
+    permanent: true,
+    statusCode: 301,
+  },
+  {
+    source: '/blog/average-test-prep-tutoring-rates',
+    destination: '/blog/average-tutoring-rates',
+    permanent: true,
+    statusCode: 301,
   }
 ];
 
