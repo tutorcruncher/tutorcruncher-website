@@ -1,4 +1,5 @@
 import { ArticlePage, DEFAULT_AUTHOR } from "@/lib/prismic/format/article";
+import { buildArticleContentSchemas } from "@/schema/article-content";
 
 export const generateArticleSchema = (article: ArticlePage) => {
   const { content } = article;
@@ -51,5 +52,11 @@ export const generateArticleSchema = (article: ArticlePage) => {
     mainEntityOfPage: url,
   };
 
-  return JSON.stringify([articleSchema], null, 2);
+  const schemas = [
+    articleSchema,
+    ...buildArticleContentSchemas(content.body, content.slices),
+  ];
+
+  // Escape "<" so post text can never close the <script> tag it is placed in.
+  return JSON.stringify(schemas, null, 2).replace(/</g, "\\u003c");
 };
