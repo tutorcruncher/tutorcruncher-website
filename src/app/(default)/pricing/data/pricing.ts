@@ -9,7 +9,7 @@ export const TIERS = [
         heading: "First Class Customer Support",
         features: [
           "3 months of priority phone support",
-          "1 hour platform optimisation call (including technical)",
+          "1 hour platform optimization call (including technical)",
           "1 hour training sessions on the platform",
         ],
       },
@@ -32,7 +32,7 @@ export const TIERS = [
       {
         heading: "Manage Lesson Scheduling",
         features: [
-          "Colour coded calendar",
+          "Color coded calendar",
           "Lesson reports",
           "Email and SMS lesson reminders",
         ],
@@ -50,7 +50,7 @@ export const TIERS = [
         heading: "First Class Customer Support",
         features: [
           "3 months of priority phone support",
-          "1 hour platform optimisation call (including technical)",
+          "1 hour platform optimization call (including technical)",
           "3 x 1 hour training sessions on the platform",
         ],
       },
@@ -63,10 +63,10 @@ export const TIERS = [
         ],
       },
       {
-        heading: "Customisable Features",
+        heading: "Customizable Features",
         features: [
-          "Customisable/configurable dashboard",
-          "Customisable email design (HTML templates)",
+          "Customizable/configurable dashboard",
+          "Customizable email design (HTML templates)",
           "User & report exports",
         ],
       },
@@ -81,7 +81,7 @@ export const TIERS = [
       {
         heading: "Manage Lesson Scheduling",
         features: [
-          "Colour coded calendar",
+          "Color coded calendar",
           "Lesson reports",
           "Email and SMS lesson reminders",
         ],
@@ -103,15 +103,15 @@ export const TIERS = [
         features: [
           "Unlimited technical support including integrations",
           "3 months of priority phone support",
-          "1 hour platform optimisation call (including technical)",
+          "1 hour platform optimization call (including technical)",
           "3 x 1 hour training sessions on the platform",
         ],
       },
       {
-        heading: "Customisable Features",
+        heading: "Customizable Features",
         features: [
-          "Customisable/configurable dashboard",
-          "Customisable email design (HTML templates)",
+          "Customizable/configurable dashboard",
+          "Customizable email design (HTML templates)",
           "User & report exports",
         ],
       },
