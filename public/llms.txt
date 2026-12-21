@@ -10,7 +10,7 @@
 - **Pricing model**: Pay-as-you-go (per-lesson fee), Startup, Enterprise tiers — prices are set per region; see the regional pricing pages below
 - **Auth integrations**: Email, Google, Apple
 - **Payment integrations**: Stripe, GoCardless
-- **Online classrooms**: Bobbin, Lessonspace, Zoom, Pencil Spaces, Bitpaper, ClassIn, MeritHub
+- **Online classrooms**: Bobbin, Zoom, Pencil Spaces, Bitpaper, ClassIn, MeritHub
 - **Other integrations**: Xero, QuickBooks, Mailchimp, Zapier, Daily.co
 
 ## Product

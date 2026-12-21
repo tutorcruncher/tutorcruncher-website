@@ -10,7 +10,7 @@ TutorCruncher is a business-management platform built specifically for tutoring 
 - **Reporting**: financial reports, contractor pay reports, client statements, lesson reports, custom exports, BigQuery export for advanced analytics.
 - **Communication**: branded email templates, SMS notifications, broadcasts, automated reminders.
 - **Public-facing**: a tutor-discovery website ("Socket") that agencies can embed, plus public profiles and an enquiry form.
-- **API & integrations**: a documented REST API, webhooks (via the Chronos service), Zapier, and direct integrations with Stripe, GoCardless, Xero, QuickBooks, Mailchimp, Zoom, Daily.co, Lessonspace and Bobbin (https://withbobbin.com), TutorCruncher's lesson platform for interactive lessons, lesson planning, auto-transcription and lesson reports.
+- **API & integrations**: a documented REST API, webhooks (via the Chronos service), Zapier, and direct integrations with Stripe, GoCardless, Xero, QuickBooks, Mailchimp, Zoom, Daily.co and Bobbin (https://withbobbin.com), TutorCruncher's lesson platform for interactive lessons, lesson planning, auto-transcription and lesson reports.
 
 ## Pricing tiers
 
@@ -48,7 +48,7 @@ Webhooks are delivered via the Chronos service and signed with HMAC-SHA256 using
 - **Payments**: Stripe (Standard accounts, Connect, GBP/USD/EUR/AUD/CAD/NZD/SEK), GoCardless (UK, EU, AU, NZ direct debit), bank transfer
 - **Accounting**: Xero, QuickBooks Online
 - **Marketing/comms**: Mailchimp Transactional (Mandrill), Intercom, Zapier (1000+ apps)
-- **Video**: Zoom, Daily.co, Lessonspace, Microsoft Teams
+- **Video**: Zoom, Daily.co, Microsoft Teams
 - **SSO**: Google, Apple
 - **Calendar**: Google Calendar, iCal feeds
 
