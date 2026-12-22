@@ -862,6 +862,18 @@ const blogRedirects = [
     destination: '/blog/average-tutoring-rates',
     permanent: true,
     statusCode: 301,
+  },
+  {
+    source: '/tutoring-business-vs-agency',
+    destination: '/blog/split-payments-uk-tutoring-agencies',
+    permanent: true,
+    statusCode: 301,
+  },
+  {
+    source: '/blog/tutoring-business-vs-agency',
+    destination: '/blog/split-payments-uk-tutoring-agencies',
+    permanent: true,
+    statusCode: 301,
   }
 ];
 
