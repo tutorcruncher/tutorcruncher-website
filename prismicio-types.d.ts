@@ -726,7 +726,7 @@ interface EbookDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	description: prismic.RichTextField;
-
+	
 	/**
 	 * Image field in *Ebook*
 	 *
@@ -737,7 +737,7 @@ interface EbookDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	image: prismic.ImageField<never>;
-
+	
 	/**
 	 * file field in *Ebook*
 	 *
@@ -1175,7 +1175,7 @@ export interface HomePageDocumentDataHeroImagesItem {
 	image: prismic.ImageField<never>;
 }
 
-type HomePageDocumentDataSlicesSlice = AccordionsSlice | TestimonialsSlice | LogosSlice | TextImageGridSlice | ArticlesSlice | FaqsSlice | HomePricingSlice | HomeSecuritySlice | ReadyToGetStartedSlice
+type HomePageDocumentDataSlicesSlice = AccordionsSlice | TestimonialsSlice | LogosSlice | TextImageGridSlice | ArticlesSlice | FaqsSlice | HomePricingSlice | HomeSecuritySlice | ReadyToGetStartedSlice | YoutubeSlice | ComparisonTableSlice
 
 /**
  * Item in *Home Page → Schemas*
@@ -3241,6 +3241,75 @@ type CallToActionSliceVariation = CallToActionSliceDefault
 export type CallToActionSlice = prismic.SharedSlice<"call_to_action", CallToActionSliceVariation>;
 
 /**
+ * Primary content in *ComparisonTable → Default → Primary*
+ */
+export interface ComparisonTableSliceDefaultPrimary {
+	/**
+	 * Heading field in *ComparisonTable → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: comparison_table.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * Subheading field in *ComparisonTable → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: comparison_table.default.primary.subheading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subheading: prismic.KeyTextField;
+	
+	/**
+	 * Table (header row: blank, TutorCruncher, others. Cells: Yes, No or text) field in *ComparisonTable → Default → Primary*
+	 *
+	 * - **Field Type**: Table
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: comparison_table.default.primary.table
+	 * - **Documentation**: https://prismic.io/docs/fields/table
+	 */
+	table: prismic.TableField;
+	
+	/**
+	 * Background colour field in *ComparisonTable → Default → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: White
+	 * - **API ID Path**: comparison_table.default.primary.background_colour
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	background_colour: prismic.SelectField<"Cream" | "Blue" | "White", "filled">;
+}
+
+/**
+ * Default variation for ComparisonTable Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ComparisonTableSliceDefault = prismic.SharedSliceVariation<"default", Simplify<ComparisonTableSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *ComparisonTable*
+ */
+type ComparisonTableSliceVariation = ComparisonTableSliceDefault
+
+/**
+ * ComparisonTable Shared Slice
+ *
+ * - **API ID**: `comparison_table`
+ * - **Description**: Compare TutorCruncher with other products
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ComparisonTableSlice = prismic.SharedSlice<"comparison_table", ComparisonTableSliceVariation>;
+
+/**
  * Item in *Faqs → Default → Primary → Faqs*
  */
 export interface FaqsSliceDefaultPrimaryFaqsItem {
@@ -4600,6 +4669,10 @@ declare module "@prismicio/client" {
 			CallToActionSliceDefaultPrimary,
 			CallToActionSliceVariation,
 			CallToActionSliceDefault,
+			ComparisonTableSlice,
+			ComparisonTableSliceDefaultPrimary,
+			ComparisonTableSliceVariation,
+			ComparisonTableSliceDefault,
 			FaqsSlice,
 			FaqsSliceDefaultPrimaryFaqsItem,
 			FaqsSliceDefaultPrimary,

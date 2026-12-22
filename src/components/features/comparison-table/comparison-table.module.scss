@@ -1,0 +1,119 @@
+.subheading {
+  text-align: center;
+  margin: grid(3) 0 0;
+  font-size: $font-size--large;
+  color: $navy-blue-75;
+}
+
+.scroller {
+  --section-background: #{$white};
+  --highlight: #{$baby-blue};
+
+  // Contains the absolutely positioned sr-only labels, which would otherwise
+  // widen the page when the table scrolls.
+  position: relative;
+  max-width: 1000px;
+  margin: grid(10) auto 0;
+  overflow-x: auto;
+
+  &.cream {
+    --section-background: #{$cream};
+  }
+
+  &.blue {
+    --section-background: #{$baby-blue};
+    --highlight: #{$white};
+  }
+}
+
+// Scoped under .table to override the global table styles.
+.table {
+  th,
+  td {
+    min-width: 90px;
+    padding: grid(4) grid(2);
+    border: 0;
+    border-bottom: 1px solid $navy-blue;
+    background: transparent;
+    color: $navy-blue;
+    text-align: center;
+    vertical-align: middle;
+    font-size: $font-size--small;
+    font-weight: 400;
+    line-height: 1.3;
+
+    @include md-display {
+      min-width: 150px;
+      padding: grid(6) grid(4);
+      font-size: $font-size--large;
+    }
+  }
+
+  thead th {
+    font-weight: 700;
+  }
+
+  // Feature names stay in view while the products scroll.
+  tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 45%;
+    min-width: 130px;
+    padding-left: 0;
+    background: var(--section-background);
+    text-align: left;
+
+    @include md-display {
+      min-width: 260px;
+    }
+  }
+
+  tr > :nth-child(2) {
+    background: var(--highlight);
+  }
+
+  thead tr > :nth-child(2) {
+    border-radius: grid(4) grid(4) 0 0;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  tbody tr:last-child > :nth-child(2) {
+    border-radius: 0 0 grid(4) grid(4);
+  }
+
+  .section th {
+    padding-top: grid(8);
+    font-weight: 700;
+  }
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  max-width: 170px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.yes,
+.no {
+  display: inline-flex;
+  vertical-align: middle;
+
+  svg {
+    width: grid(8);
+    height: grid(8);
+  }
+}
+
+.yes {
+  color: $navy-blue;
+}
+
+.no {
+  color: $navy-blue-50;
+}

@@ -68,6 +68,12 @@
             },
             "ready_to_get_started": {
               "type": "SharedSlice"
+            },
+            "youtube": {
+              "type": "SharedSlice"
+            },
+            "comparison_table": {
+              "type": "SharedSlice"
             }
           }
         }
